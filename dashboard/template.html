@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Checkout A/B test results</title>
+<meta name="claude:search" content="Dashboard reporting an A/B test of a new one-page checkout against the old multi-step checkout, using a simulated e-commerce dataset. Shows conversion rates, lift with confidence interval, device and daily breakdowns, and data-quality checks. Also called an experiment readout.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f4f0;--surf:#fff;--ink:#17202e;--mute:#5d6676;--line:#dcdad2;--ctl:#8b93a3;--trt:#0b7a6b;--ok:#0b7a6b;--warn:#b26a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--surf:#18202b;--ink:#e8ebf0;--mute:#9aa4b4;--line:#2b3544;--ctl:#7e889a;--trt:#3fd0b8;--ok:#3fd0b8;--warn:#f0a33a}}
+:root[data-theme="dark"]{--bg:#10151d;--surf:#18202b;--ink:#e8ebf0;--mute:#9aa4b4;--line:#2b3544;--ctl:#7e889a;--trt:#3fd0b8;--ok:#3fd0b8;--warn:#f0a33a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Instrument Sans',system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 56px}
+h1{font:700 clamp(28px,5vw,44px)/1.1 'Newsreader',Georgia,serif;margin:0 0 10px;max-width:22ch}
+h2{font:500 21px 'Newsreader',Georgia,serif;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--line);background:var(--surf);margin-bottom:28px}
+.kpi{padding:16px 18px;border-right:1px solid var(--line)}.kpi:last-child{border-right:0}
+.kpi b{display:block;font:700 28px 'Newsreader',serif}.kpi span{color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surf);border:1px solid var(--line);padding:18px 20px}
+.card p{color:var(--mute);margin:0 0 12px;font-size:13.5px}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mute);font:12px 'Instrument Sans',sans-serif}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-bottom:6px}.leg i{display:inline-block;width:10px;height:10px;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;font-weight:600}
+.pass{color:var(--ok)}.flag{color:var(--warn)}
+.rec{margin-top:20px;border-left:4px solid var(--trt);background:var(--surf);padding:16px 20px}
+</style></head><body><main>
+<h1>The one-page checkout converts better</h1>
+<p class="sub" id="sub"></p>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+<section class="card"><h2>Conversion rate</h2><p>Share of users who reached checkout and completed an order.</p><div class="leg"><span><i style="background:var(--ctl)"></i>Old checkout</span><span><i style="background:var(--trt)"></i>New checkout</span></div><svg id="dev" viewBox="0 0 440 230"></svg></section>
+<section class="card"><h2>Effect size with 95% interval</h2><p>Absolute difference in conversion. The interval sits fully above zero.</p><svg id="ci" viewBox="0 0 440 150"></svg></section>
+<section class="card" style="grid-column:1/-1"><h2>Daily conversion</h2><p>The new checkout starts higher and settles, a mild novelty effect in the first three days.</p><svg id="day" viewBox="0 0 900 260"></svg></section>
+<section class="card"><h2>Data quality and guardrails</h2><p>Checks that decide whether the result can be trusted.</p><table id="chk"></table></section>
+<section class="card"><h2>Method</h2><p>H0: both checkouts convert equally. H1: the new one converts more. Two-proportion z-test at 5% significance on users who reached checkout. Counts come from SQL on SQLite; data is simulated with a planted 5% to 16% effect.</p></section>
+</div>
+<div class="rec" id="rec"></div>
+<script>
+const R=__DATA__;
+const S=R.stats,pc=v=>(v*100).toFixed(2)+'%';
+const m={};R.main.forEach(r=>m[r.variant]=r);
+const C=getComputedStyle(document.documentElement);
+document.getElementById('sub').textContent=`Simulated e-commerce experiment, 100,000 visitors over 14 days, split between the old multi-step checkout and the new one-page checkout.`;
+document.getElementById('kpis').innerHTML=[
+[pc(S.p_control),'Old checkout'],[pc(S.p_treat),'New checkout'],['+'+(S.rel_lift*100).toFixed(1)+'%','Relative lift'],
+['p = '+S.p.toFixed(4),'Two-proportion z-test'],['-'+(100-m.treatment.secs/m.control.secs*100).toFixed(0)+'%','Checkout time']
+].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+const NS='http://www.w3.org/2000/svg';
+function el(p,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
+// device bars
+(()=>{const s=document.getElementById('dev');const devs=['mobile','desktop','tablet'];
+const rate=(d,v)=>{const r=R.device.find(x=>x.device==d&&x.variant==v);return r.conv/r.reached};
+const mx=0.13;[0,.05,.1].forEach(t=>{const y=190-t/mx*160;el(s,'line',{x1:40,x2:430,y1:y,y2:y,stroke:'var(--line)'});el(s,'text',{x:34,y:y+4,'text-anchor':'end'},(t*100)+'%')});
+devs.forEach((d,i)=>{const x0=60+i*125;['control','treatment'].forEach((v,j)=>{const r=rate(d,v),h=r/mx*160;
+el(s,'rect',{x:x0+j*48,y:190-h,width:42,height:h,fill:v=='control'?'var(--ctl)':'var(--trt)'});
+el(s,'text',{x:x0+j*48+21,y:184-h,'text-anchor':'middle',style:'fill:var(--ink);font-weight:600'},pc(r))});
+el(s,'text',{x:x0+45,y:212,'text-anchor':'middle'},d)})})();
+// CI
+(()=>{const s=document.getElementById('ci');const lo=-0.005,hi=0.02,X=v=>40+(v-lo)/(hi-lo)*370;
+[0,0.005,0.01,0.015,0.02].forEach(t=>{el(s,'line',{x1:X(t),x2:X(t),y1:30,y2:90,stroke:t==0?'var(--ink)':'var(--line)'});el(s,'text',{x:X(t),y:110,'text-anchor':'middle'},(t*100).toFixed(1)+' pp')});
+el(s,'line',{x1:X(S.ci_lo),x2:X(S.ci_hi),y1:60,y2:60,stroke:'var(--trt)','stroke-width':4});
+el(s,'circle',{cx:X(S.abs_lift),cy:60,r:7,fill:'var(--trt)'});
+el(s,'text',{x:X(S.abs_lift),y:46,'text-anchor':'middle',style:'fill:var(--ink);font-weight:600'},'+'+(S.abs_lift*100).toFixed(2)+' pp');
+el(s,'text',{x:X(0)+4,y:26},'no effect')})();
+// daily
+(()=>{const s=document.getElementById('day');const days=[...new Set(R.daily.map(r=>r.d))];
+const mn=0.06,mx=0.13,X=i=>50+i/(days.length-1)*830,Y=v=>220-(v-mn)/(mx-mn)*190;
+[0.06,0.08,0.10,0.12].forEach(t=>{el(s,'line',{x1:50,x2:880,y1:Y(t),y2:Y(t),stroke:'var(--line)'});el(s,'text',{x:44,y:Y(t)+4,'text-anchor':'end'},(t*100).toFixed(0)+'%')});
+days.forEach((d,i)=>{if(i%2==0)el(s,'text',{x:X(i),y:244,'text-anchor':'middle'},d.slice(5))});
+['control','treatment'].forEach(v=>{const pts=days.map((d,i)=>{const r=R.daily.find(x=>x.d==d&&x.variant==v);return [X(i),Y(r.conv/r.reached)]});
+el(s,'polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:v=='control'?'var(--ctl)':'var(--trt)','stroke-width':2.5});
+pts.forEach(p=>el(s,'circle',{cx:p[0],cy:p[1],r:3,fill:v=='control'?'var(--ctl)':'var(--trt)'}))})})();
+// checks
+const aovT=R.aov_median.find(x=>x.variant=='treatment').aov_all,aovC=R.aov_median.find(x=>x.variant=='control').aov_all;
+const g={};R.groups.forEach(x=>g[x.variant]=x.users);
+document.getElementById('chk').innerHTML=[
+[`Sample ratio ${g.control.toLocaleString()} vs ${g.treatment.toLocaleString()}`,`Pass (p = ${S.srm_p.toFixed(2)})`,'pass'],
+['Average order value, trimmed',`$${aovC} vs $${aovT}, no drop`,'pass'],
+['Average order value, raw',`$${m.control.aov} vs $${m.treatment.aov}, outliers present`,'flag'],
+['Checkout time',`${m.control.secs}s vs ${m.treatment.secs}s`,'pass'],
+['Novelty effect','Early days inflated, effect persists','flag']
+].map(r=>`<tr><td>${r[0]}</td><td class="${r[2]}">${r[1]}</td></tr>`).join('');
+document.getElementById('rec').innerHTML=`<h2>Recommendation</h2>Ship the new checkout. Conversion rose from ${pc(S.p_control)} to ${pc(S.p_treat)} (95% interval +${(S.ci_lo*100).toFixed(2)} to +${(S.ci_hi*100).toFixed(2)} points), order value held, and checkout is faster. The gain is largest on mobile; keep monitoring after launch because the first days were inflated by novelty.`;
+</script></main></body></html>

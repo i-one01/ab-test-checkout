@@ -1,0 +1,258 @@
+{
+  "groups": [
+    {
+      "variant": "control",
+      "users": 49850
+    },
+    {
+      "variant": "treatment",
+      "users": 50150
+    }
+  ],
+  "main": [
+    {
+      "variant": "control",
+      "reached": 17312,
+      "conv": 1538,
+      "aov": 62.5,
+      "secs": 139.9
+    },
+    {
+      "variant": "treatment",
+      "reached": 17353,
+      "conv": 1719,
+      "aov": 64.38,
+      "secs": 95.1
+    }
+  ],
+  "device": [
+    {
+      "device": "desktop",
+      "variant": "control",
+      "reached": 6296,
+      "conv": 661
+    },
+    {
+      "device": "desktop",
+      "variant": "treatment",
+      "reached": 6335,
+      "conv": 679
+    },
+    {
+      "device": "mobile",
+      "variant": "control",
+      "reached": 9484,
+      "conv": 737
+    },
+    {
+      "device": "mobile",
+      "variant": "treatment",
+      "reached": 9559,
+      "conv": 900
+    },
+    {
+      "device": "tablet",
+      "variant": "control",
+      "reached": 1532,
+      "conv": 140
+    },
+    {
+      "device": "tablet",
+      "variant": "treatment",
+      "reached": 1459,
+      "conv": 140
+    }
+  ],
+  "daily": [
+    {
+      "d": "2026-11-23",
+      "variant": "control",
+      "reached": 1388,
+      "conv": 130
+    },
+    {
+      "d": "2026-11-23",
+      "variant": "treatment",
+      "reached": 1277,
+      "conv": 138
+    },
+    {
+      "d": "2026-11-24",
+      "variant": "control",
+      "reached": 1335,
+      "conv": 122
+    },
+    {
+      "d": "2026-11-24",
+      "variant": "treatment",
+      "reached": 1287,
+      "conv": 122
+    },
+    {
+      "d": "2026-11-25",
+      "variant": "control",
+      "reached": 1365,
+      "conv": 130
+    },
+    {
+      "d": "2026-11-25",
+      "variant": "treatment",
+      "reached": 1315,
+      "conv": 144
+    },
+    {
+      "d": "2026-11-26",
+      "variant": "control",
+      "reached": 1332,
+      "conv": 107
+    },
+    {
+      "d": "2026-11-26",
+      "variant": "treatment",
+      "reached": 1325,
+      "conv": 121
+    },
+    {
+      "d": "2026-11-27",
+      "variant": "control",
+      "reached": 1291,
+      "conv": 110
+    },
+    {
+      "d": "2026-11-27",
+      "variant": "treatment",
+      "reached": 1333,
+      "conv": 126
+    },
+    {
+      "d": "2026-11-28",
+      "variant": "control",
+      "reached": 1018,
+      "conv": 84
+    },
+    {
+      "d": "2026-11-28",
+      "variant": "treatment",
+      "reached": 1095,
+      "conv": 97
+    },
+    {
+      "d": "2026-11-29",
+      "variant": "control",
+      "reached": 984,
+      "conv": 81
+    },
+    {
+      "d": "2026-11-29",
+      "variant": "treatment",
+      "reached": 992,
+      "conv": 110
+    },
+    {
+      "d": "2026-11-30",
+      "variant": "control",
+      "reached": 1331,
+      "conv": 120
+    },
+    {
+      "d": "2026-11-30",
+      "variant": "treatment",
+      "reached": 1313,
+      "conv": 118
+    },
+    {
+      "d": "2026-12-01",
+      "variant": "control",
+      "reached": 1338,
+      "conv": 118
+    },
+    {
+      "d": "2026-12-01",
+      "variant": "treatment",
+      "reached": 1332,
+      "conv": 139
+    },
+    {
+      "d": "2026-12-02",
+      "variant": "control",
+      "reached": 1332,
+      "conv": 132
+    },
+    {
+      "d": "2026-12-02",
+      "variant": "treatment",
+      "reached": 1314,
+      "conv": 134
+    },
+    {
+      "d": "2026-12-03",
+      "variant": "control",
+      "reached": 1348,
+      "conv": 118
+    },
+    {
+      "d": "2026-12-03",
+      "variant": "treatment",
+      "reached": 1332,
+      "conv": 116
+    },
+    {
+      "d": "2026-12-04",
+      "variant": "control",
+      "reached": 1277,
+      "conv": 110
+    },
+    {
+      "d": "2026-12-04",
+      "variant": "treatment",
+      "reached": 1326,
+      "conv": 136
+    },
+    {
+      "d": "2026-12-05",
+      "variant": "control",
+      "reached": 989,
+      "conv": 89
+    },
+    {
+      "d": "2026-12-05",
+      "variant": "treatment",
+      "reached": 1077,
+      "conv": 122
+    },
+    {
+      "d": "2026-12-06",
+      "variant": "control",
+      "reached": 984,
+      "conv": 87
+    },
+    {
+      "d": "2026-12-06",
+      "variant": "treatment",
+      "reached": 1035,
+      "conv": 96
+    }
+  ],
+  "aov_median": [
+    {
+      "variant": "control",
+      "aov_all": 60.56
+    },
+    {
+      "variant": "treatment",
+      "aov_all": 61.5
+    }
+  ],
+  "stats": {
+    "p_control": 0.08884011090573013,
+    "p_treat": 0.09906068115023339,
+    "abs_lift": 0.010220570244503263,
+    "rel_lift": 0.11504454621120969,
+    "z": 3.2610136326657035,
+    "p": 0.0011101470274720525,
+    "ci_lo": 0.0040788941371434784,
+    "ci_hi": 0.01636224635186305,
+    "srm_chi": 0.9,
+    "srm_p": 0.3427817111479114
+  }
+}
