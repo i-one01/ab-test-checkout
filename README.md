@@ -43,3 +43,4 @@ data/                     generated CSV files and SQLite database
 
 ## Ideas to extend
 Power and sample-size calculator, segment analysis by channel, CUPED variance reduction, Bayesian version.
+# ab-test-checkout
